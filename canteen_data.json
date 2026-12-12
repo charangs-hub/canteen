@@ -1,0 +1,167 @@
+{
+  "menu": [
+    {
+      "id": 1,
+      "name": "Masala Dosa",
+      "price": 70,
+      "category": "Vegetarian",
+      "available": true
+    },
+    {
+      "id": 2,
+      "name": "Idli Vada",
+      "price": 60,
+      "category": "Vegetarian",
+      "available": true
+    },
+    {
+      "id": 3,
+      "name": "Puri Sagu",
+      "price": 60,
+      "category": "Vegetarian",
+      "available": true
+    },
+    {
+      "id": 4,
+      "name": "Parota Sagu",
+      "price": 60,
+      "category": "Vegetarian",
+      "available": true
+    },
+    {
+      "id": 5,
+      "name": "Parota Meal",
+      "price": 90,
+      "category": "Vegetarian",
+      "available": true
+    },
+    {
+      "id": 6,
+      "name": "Veg Meal",
+      "price": 70,
+      "category": "Vegetarian",
+      "available": true
+    },
+    {
+      "id": 7,
+      "name": "Dosa Meal",
+      "price": 90,
+      "category": "Vegetarian",
+      "available": true
+    },
+    {
+      "id": 8,
+      "name": "Mudde Meal",
+      "price": 70,
+      "category": "Vegetarian",
+      "available": true
+    },
+    {
+      "id": 9,
+      "name": "Veg Fried Rice",
+      "price": 100,
+      "category": "Vegetarian",
+      "available": true
+    },
+    {
+      "id": 10,
+      "name": "Veg Sandwich",
+      "price": 45,
+      "category": "Vegetarian",
+      "available": true
+    },
+    {
+      "id": 11,
+      "name": "Mushroom Sandwich",
+      "price": 45,
+      "category": "Vegetarian",
+      "available": true
+    },
+    {
+      "id": 12,
+      "name": "Paneer Sandwich",
+      "price": 45,
+      "category": "Vegetarian",
+      "available": true
+    },
+    {
+      "id": 13,
+      "name": "Egg Fried Rice",
+      "price": 100,
+      "category": "Non-Vegetarian",
+      "available": true
+    },
+    {
+      "id": 14,
+      "name": "Oreo Milkshake",
+      "price": 50,
+      "category": "Dessert",
+      "available": true
+    },
+    {
+      "id": 15,
+      "name": "Melon Shake",
+      "price": 40,
+      "category": "Juice",
+      "available": true
+    },
+    {
+      "id": 16,
+      "name": "Lemon Soda",
+      "price": 20,
+      "category": "Juice",
+      "available": true
+    },
+    {
+      "id": 17,
+      "name": "Samosa and Tea",
+      "price": 25,
+      "category": "Chat",
+      "available": true
+    },
+    {
+      "id": 18,
+      "name": "Gobi Manchurian",
+      "price": 60,
+      "category": "Chat",
+      "available": true
+    },
+    {
+      "id": 19,
+      "name": "Veg Manchurian",
+      "price": 60,
+      "category": "Chat",
+      "available": true
+    },
+    {
+      "id": 20,
+      "name": "Egg sandwitch",
+      "price": 50,
+      "category": "Non-Vegetarian",
+      "available": true
+    },
+    {
+      "id": 21,
+      "name": "chocolate milk shake",
+      "price": 50,
+      "category": "Dessert",
+      "available": true
+    },
+    {
+      "id": 22,
+      "name": "tea",
+      "price": 10,
+      "category": "Chat",
+      "available": true
+    },
+    {
+      "id": 23,
+      "name": "coffee",
+      "price": 10,
+      "category": "Chat",
+      "available": true
+    }
+  ],
+  "orders": [],
+  "order_counter": 6
+}
