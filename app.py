@@ -28,7 +28,7 @@ DEFAULT_MENU = [
     {"id": 17, "name": "Samosa and Tea", "price": 25, "category": "Chat", "available": True},
     {"id": 18, "name": "Gobi Manchurian", "price": 60, "category": "Chat", "available": True},
     {"id": 19, "name": "Veg Manchurian", "price": 60, "category": "Chat", "available": True},
-    {"id": 20, "name": "coffee", "price": 10, "category": "refreshing", "available": True},
+    {"id": 20, "name": "coffee", "price": 10, "category": "Refreshing", "available": True},
 ]
 
 CATEGORY_CONFIG = [
@@ -37,7 +37,7 @@ CATEGORY_CONFIG = [
     {"key": "Dessert", "label": "Dessert", "bg": "#6b3410", "light": "#fdf8f6", "border": "#d6b8a2", "text": "#ffffff"},
     {"key": "Juice", "label": "Juice", "bg": "#0284c7", "light": "#f0f9ff", "border": "#7dd3fc", "text": "#ffffff"},
     {"key": "Chat", "label": "Chat", "bg": "#eab308", "light": "#fefce8", "border": "#fde047", "text": "#1f2937"},
-    {"key": "refreshing", "label": "Refreshing", "bg": "#703aed", "light": "#f5f3ff", "border": "#c4b5fd", "text": "#ffffff"},
+    {"key": "Refreshing", "label": "Refreshing", "bg": "#703aed", "light": "#f5f3ff", "border": "#c4b5fd", "text": "#ffffff"},
 ]
 
 
@@ -402,53 +402,115 @@ KITCHEN_TEMPLATE = """<!DOCTYPE html>
     {% endif %}
 
     <div class="row g-4">
-      <div class="col-lg-6">
-        <div class="card border-0 shadow-sm rounded-4">
-          <div class="card-header bg-primary text-white fw-bold py-3 rounded-top-4">
-            Incoming Orders Queue ({{ orders | length }})
-          </div>
-          <div class="card-body">
-            {% if orders %}
-              <div class="list-group list-group-flush">
-                {% for order in orders %}
-                  <div class="list-group-item px-0 py-3 d-flex justify-content-between align-items-center flex-wrap gap-2
-                              {{ 'bg-danger-subtle rounded-3 px-2' if order.status == 'Cancelled by Student' else '' }}">
-                    <div>
-                      <span class="badge bg-dark fs-6 me-2">{{ order.token }}</span>
-                      <strong class="fs-6">{{ order.item_name }}</strong>
-                      <span class="text-muted ms-1">(Rs. {{ order.price }})</span>
-                      <div class="mt-1">
-                        {% if order.status == "Cancelled by Student" %}
-                          <span class="badge bg-danger">CANCELLED BY STUDENT — DO NOT PREPARE</span>
-                        {% elif order.status == "Ready to pick up" %}
-                          <span class="badge bg-success">Ready to pick up (Collect Rs. {{ order.price }})</span>
-                        {% else %}
-                          <span class="badge bg-warning text-dark">Preparing...</span>
-                        {% endif %}
-                      </div>
-                    </div>
-
-                    <div class="d-flex align-items-center gap-2">
-                      {% if order.status == "Preparing..." %}
-                        <form action="/update/{{ order.id }}" method="POST" class="d-inline">
-                          <button type="submit" class="btn btn-sm btn-success fw-semibold">Order Prepared</button>
-                        </form>
-                      {% endif %}
-                      <form action="/clear/{{ order.id }}" method="POST" class="d-inline">
-                        <button type="submit" class="btn btn-sm btn-outline-secondary">
-                          {{ "Dismiss" if order.status == "Cancelled by Student" else "Handed Over / Clear" }}
-                        </button>
-                      </form>
-                    </div>
-                  </div>
-                {% endfor %}
+      <div class="col-12">
+        <div class="row g-3">
+          <!-- Pending Orders -->
+          <div class="col-lg-4">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+              <div class="card-header bg-warning text-dark fw-bold py-3 rounded-top-4">
+                Pending ({{ pending_orders | length }})
               </div>
-            {% else %}
-              <div class="alert alert-success mb-0">All caught up! No active tokens in queue.</div>
-            {% endif %}
+              <div class="card-body">
+                {% if pending_orders %}
+                  <div class="list-group list-group-flush">
+                    {% for order in pending_orders %}
+                      <div class="list-group-item px-0 py-3">
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                          <div>
+                            <span class="badge bg-dark fs-6 me-2">{{ order.token }}</span>
+                            <strong class="fs-6">{{ order.item_name }}</strong>
+                            <span class="text-muted ms-1">(Rs. {{ order.price }})</span>
+                          </div>
+                          <span class="badge bg-warning text-dark">Preparing...</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-2 mt-2">
+                          <form action="/update/{{ order.id }}" method="POST" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-success fw-semibold">Order Prepared</button>
+                          </form>
+                          <form action="/clear/{{ order.id }}" method="POST" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-outline-secondary">Dismiss</button>
+                          </form>
+                        </div>
+                      </div>
+                    {% endfor %}
+                  </div>
+                {% else %}
+                  <div class="alert alert-light border mb-0">No pending orders.</div>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+
+          <!-- Prepared Orders -->
+          <div class="col-lg-4">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+              <div class="card-header bg-success text-white fw-bold py-3 rounded-top-4">
+                Prepared ({{ prepared_orders | length }})
+              </div>
+              <div class="card-body">
+                {% if prepared_orders %}
+                  <div class="list-group list-group-flush">
+                    {% for order in prepared_orders %}
+                      <div class="list-group-item px-0 py-3">
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                          <div>
+                            <span class="badge bg-dark fs-6 me-2">{{ order.token }}</span>
+                            <strong class="fs-6">{{ order.item_name }}</strong>
+                            <span class="text-muted ms-1">(Rs. {{ order.price }})</span>
+                          </div>
+                          <span class="badge bg-success">{{ order.status }}</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-2 mt-2">
+                          <form action="/clear/{{ order.id }}" method="POST" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-outline-secondary">Handed Over / Clear</button>
+                          </form>
+                        </div>
+                      </div>
+                    {% endfor %}
+                  </div>
+                {% else %}
+                  <div class="alert alert-light border mb-0">No prepared orders yet.</div>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+
+          <!-- Cancelled Orders -->
+          <div class="col-lg-4">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+              <div class="card-header bg-danger text-white fw-bold py-3 rounded-top-4">
+                Cancelled ({{ cancelled_orders | length }})
+              </div>
+              <div class="card-body">
+                {% if cancelled_orders %}
+                  <div class="list-group list-group-flush">
+                    {% for order in cancelled_orders %}
+                      <div class="list-group-item px-0 py-3 bg-danger-subtle rounded-3 px-2">
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                          <div>
+                            <span class="badge bg-dark fs-6 me-2">{{ order.token }}</span>
+                            <strong class="fs-6">{{ order.item_name }}</strong>
+                            <span class="text-muted ms-1">(Rs. {{ order.price }})</span>
+                          </div>
+                          <span class="badge bg-danger">CANCELLED BY STUDENT - DO NOT PREPARE</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-2 mt-2">
+                          <form action="/clear/{{ order.id }}" method="POST" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-outline-secondary">Dismiss</button>
+                          </form>
+                        </div>
+                      </div>
+                    {% endfor %}
+                  </div>
+                {% else %}
+                  <div class="alert alert-light border mb-0">No cancelled orders.</div>
+                {% endif %}
+              </div>
+            </div>
           </div>
         </div>
       </div>
+      
 
       <div class="col-lg-6">
         <div class="card border-0 shadow-sm rounded-4 mb-4">
@@ -470,7 +532,7 @@ KITCHEN_TEMPLATE = """<!DOCTYPE html>
                   <option value="Dessert">Dessert (Chocolate)</option>
                   <option value="Juice">Juice (Blue)</option>
                   <option value="Chat">Chat (Yellow)</option>
-                  <option value="Others">Others (Purple)</option>
+                  <option value="Refreshing">Refreshing (Purple)</option>
                 </select>
               </div>
               <div class="col-12 mt-2">
@@ -530,7 +592,11 @@ KITCHEN_TEMPLATE = """<!DOCTYPE html>
 
 @app.route("/")
 def index():
-    active_orders = [o for o in orders if o["status"] != "Cancelled by Student"]
+    my_order_ids = set(session.get("my_orders", []))
+    active_orders = [
+        o for o in orders
+        if o.get("status") != "Cancelled by Student" and o.get("id") in my_order_ids
+    ]
     return render_template_string(
         STUDENT_TEMPLATE,
         menu=MENU,
@@ -563,6 +629,9 @@ def place_order():
             "status": "Preparing...",
         }
     )
+    my_orders = list(session.get("my_orders", []))
+    my_orders.append(order_counter)
+    session["my_orders"] = my_orders
     order_counter += 1
     save_state(MENU, orders, order_counter)
     return redirect(url_for("index", msg=f"Order placed! Your pickup token is {token_code}."))
@@ -570,6 +639,8 @@ def place_order():
 
 @app.route("/cancel/<int:order_id>", methods=["POST"])
 def cancel_order(order_id):
+    if order_id not in session.get("my_orders", []):
+        return redirect(url_for("index", error="You can only cancel your own order."))
     for o in orders:
         if o["id"] == order_id:
             if o["status"] == "Preparing...":
@@ -600,8 +671,14 @@ def kitchen_logout():
 @app.route("/kitchen")
 @kitchen_required
 def kitchen():
+    pending_orders = [o for o in orders if o.get("status") == "Preparing..."]
+    prepared_orders = [o for o in orders if o.get("status") not in ("Preparing...", "Cancelled by Student") and not str(o.get("status", "")).lower().startswith("cancel")]
+    cancelled_orders = [o for o in orders if o.get("status") == "Cancelled by Student" or str(o.get("status", "")).lower().startswith("cancel")]
     return render_template_string(
         KITCHEN_TEMPLATE,
+        pending_orders=pending_orders,
+        prepared_orders=prepared_orders,
+        cancelled_orders=cancelled_orders,
         orders=orders,
         menu=MENU,
         msg=request.args.get("msg"),

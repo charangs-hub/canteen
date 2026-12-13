@@ -64,27 +64,6 @@
       "available": true
     },
     {
-      "id": 10,
-      "name": "Veg Sandwich",
-      "price": 45,
-      "category": "Vegetarian",
-      "available": true
-    },
-    {
-      "id": 11,
-      "name": "Mushroom Sandwich",
-      "price": 45,
-      "category": "Vegetarian",
-      "available": true
-    },
-    {
-      "id": 12,
-      "name": "Paneer Sandwich",
-      "price": 45,
-      "category": "Vegetarian",
-      "available": true
-    },
-    {
       "id": 13,
       "name": "Egg Fried Rice",
       "price": 100,
@@ -110,13 +89,6 @@
       "name": "Lemon Soda",
       "price": 20,
       "category": "Juice",
-      "available": true
-    },
-    {
-      "id": 17,
-      "name": "Samosa and Tea",
-      "price": 25,
-      "category": "Chat",
       "available": true
     },
     {
@@ -149,19 +121,47 @@
     },
     {
       "id": 22,
-      "name": "tea",
+      "name": "Tea",
       "price": 10,
-      "category": "Chat",
+      "category": "Refreshing",
       "available": true
     },
     {
       "id": 23,
-      "name": "coffee",
+      "name": "Coffee",
       "price": 10,
+      "category": "Refreshing",
+      "available": true
+    },
+    {
+      "id": 24,
+      "name": "Samosa",
+      "price": 25,
+      "category": "Chat",
+      "available": true
+    },
+    {
+      "id": 25,
+      "name": "Veg sandwitch",
+      "price": 45,
+      "category": "Chat",
+      "available": true
+    },
+    {
+      "id": 26,
+      "name": "Mashroom sandwitch",
+      "price": 45,
+      "category": "Chat",
+      "available": true
+    },
+    {
+      "id": 27,
+      "name": "Panner sandwitch",
+      "price": 50,
       "category": "Chat",
       "available": true
     }
   ],
   "orders": [],
-  "order_counter": 6
+  "order_counter": 9
 }
